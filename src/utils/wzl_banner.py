@@ -1,7 +1,7 @@
 # flake8: noqa
 description = "Fuzzy Logic DSS Demo for the FLEX Test Building Use Case."
 dev = "Zi Xuang 'Melody' Tung, Sylwia Olbrych, Alexander Nasuta"
-e_mail = "sylwia.olbrych@ima.rwth-aachen.de, alexander.nasuta@ima.rwth-aachen.de"
+e_mail = "sylwia.olbrych@ima.rwth-aachen.de, alexander.nasuta@wzl-iqs.rwth-aachen.de"
 
 CRWTH_BLUE = '\033[38;2;34;83;154m'
 CRWTH_BLUE_GB = '\033[48;2;34;83;154m'

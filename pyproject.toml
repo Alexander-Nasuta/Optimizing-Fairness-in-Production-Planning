@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Supplementary material for the research article 'Optimizing Fairness in Production Planning: A Human-Centric Approach to Machine and Workforce Allocation'"
 readme = "README.md"
 authors = [
-    { name = "Alexander Nasuta", email = "alexander.nasuta@ima.rwth-aachen.de" },
+    { name = "Alexander Nasuta", email = "alexander.nasuta@wzl-iqs.rwth-aachen.de" },
 ]
 license = { file = "LICENSE" }
 classifiers = [
@@ -19,20 +19,21 @@ classifiers = [
 
 dependencies = [
     "rich",
-    "torch",
-    "numpy",
-    "pandas",
-    "ortools",
-    "jsp_vis",
-    "gymnasium",
-    "stable_baselines3",
-    "sb3-contrib",
+    "torch>=2.8.0",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "scipy>=1.17.1",
+    "ortools>=9.14.6206",
+    "jsp_vis>=1.1.0",
+    "gymnasium>=1.2.1",
+    "stable_baselines3>=2.7.0",
+    "sb3-contrib>=2.7.0",
     "pip-tools",
     "pytest",
     "pytest-cov",
     "inquirer",
     "gymcts == 1.0.0",
-    "wandb",
+    "wandb>=0.25.1",
     "tqdm",
 ]
 requires-python = ">=3.11"

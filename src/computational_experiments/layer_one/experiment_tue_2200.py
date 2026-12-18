@@ -13,7 +13,7 @@ from utils.reproducibility import data_fingerprint, environment_info
 
 from jsp_vis.console import gantt_chart_console
 
-WANDB_PROJECT = "fairness-in-production-planning"
+WANDB_PROJECT = "optimizing-fairness"
 WANDB_ENTITY = "querry"
 
 INSTANCE_NAMES = [f"INSTANCE_TUE_2200_V{i}" for i in range(1, 6)]

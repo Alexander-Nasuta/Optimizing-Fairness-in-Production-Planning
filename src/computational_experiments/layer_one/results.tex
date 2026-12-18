@@ -1,0 +1,29 @@
+\begin{table*}[htb]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{2pt}
+    \caption{
+    Order-line allocation results of CP-SAT for each instance set and objective. Values are mean $\pm$ standard deviation over 5 instances $\times$ 10 seeds per instance set; $n$ is the number of runs.
+    Makespan $C_{\max}$, total tardiness $\sum_g \tau_g$ and due-date adherence are given in minutes since Monday 06:00, excluding weekends.
+    Optimal and Feasible denote the number of runs that were proven optimal and that terminated with a feasible solution without optimality proof, respectively. A run terminates at the time limit of 20 min or the deterministic time limit of 1500, whichever comes first.
+    }
+    \label{tab:layer_one_results}
+    \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llccccccc@{\extracolsep\fill}}%
+        \toprule
+        \textbf{Horizon} & \textbf{Objective} & \textbf{$n$} & \textbf{$C_{\max}$ [min]} & \textbf{$\sum_g \tau_g$ [min]} & \textbf{Due-date adh. [min]} & \textbf{Optimal} & \textbf{Feasible} & \textbf{Runtime [min]} \\
+        \midrule
+        Tuesday & Makespan & 50 & $2400 \pm 0$ & $1231 \pm 832$ & $7838 \pm 2077$ & 50 & 0 & $0.01 \pm 0.02$ \\
+        Tuesday & Tardiness & 50 & $2400 \pm 0$ & $0 \pm 0$ & $5486 \pm 1434$ & 50 & 0 & $0.01 \pm 0.01$ \\
+        Tuesday & Balanced & 50 & $2400 \pm 0$ & $0 \pm 0$ & $5486 \pm 1506$ & 50 & 0 & $0.02 \pm 0.01$ \\
+        Tuesday & Due-date adh. & 50 & $3070 \pm 163$ & $1471 \pm 451$ & $2576 \pm 683$ & 27 & 23 & $1.59 \pm 0.93$ \\ \midrule
+        Saturday & Makespan & 50 & $7200 \pm 0$ & $21571 \pm 4594$ & $70211 \pm 9154$ & 50 & 0 & $0.08 \pm 0.02$ \\
+        Saturday & Tardiness & 50 & $7200 \pm 0$ & $0 \pm 0$ & $17568 \pm 3078$ & 50 & 0 & $0.03 \pm 0.00$ \\
+        Saturday & Balanced & 50 & $7200 \pm 0$ & $0 \pm 0$ & $16934 \pm 3315$ & 50 & 0 & $0.09 \pm 0.05$ \\
+        Saturday & Due-date adh. & 50 & $8423 \pm 162$ & $3630 \pm 672$ & $6335 \pm 919$ & 0 & 50 & $3.88 \pm 0.26$ \\ \midrule
+        Next Sat. & Makespan & 50 & $14400 \pm 0$ & $113098 \pm 12930$ & $260501 \pm 25723$ & 0 & 50 & $7.34 \pm 0.31$ \\
+        Next Sat. & Tardiness & 50 & $14400 \pm 0$ & $0 \pm 0$ & $32226 \pm 4870$ & 50 & 0 & $0.06 \pm 0.01$ \\
+        Next Sat. & Balanced & 50 & $14400 \pm 0$ & $0 \pm 0$ & $34968 \pm 3420$ & 0 & 50 & $8.42 \pm 0.46$ \\
+        Next Sat. & Due-date adh. & 50 & $15630 \pm 192$ & $7554 \pm 1604$ & $13494 \pm 1786$ & 0 & 50 & $5.47 \pm 0.26$ \\
+        \bottomrule
+    \end{tabular*}
+\end{table*}

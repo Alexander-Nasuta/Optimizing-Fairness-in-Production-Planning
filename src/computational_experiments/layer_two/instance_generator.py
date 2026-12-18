@@ -1,10 +1,12 @@
 """
-Generator for the Worker-Line allocation scenarios in `instances.py`.
+Generator for the Worker-Line allocation scenarios in `instances.py` (INSTANCE_TUE_2200_V1), `instances_sat_0600.py`
+(INSTANCE_SAT_0600_V1) and `instances_next_sat_0600.py` (INSTANCE_NEXT_SAT_0600_V1), see LAYER_TWO_INSTANCE_SETS.
 
-The layer one input is fixed: INSTANCE_TUE_2200_V1 solved with the makespan objective (proven optimal, makespan
-2400 = Tuesday 22:00) using CP-SAT's deterministic search with a fixed seed (LAYER_ONE_SEED), converted from solver
-time to timestamps. Layer two works on timestamps, starting at
-START_TIMESTAMP (Monday 2025-09-29 06:00 UTC).
+The layer one input of each file is fixed: the layer one instance solved with the makespan objective using CP-SAT's
+deterministic search with a fixed seed (LAYER_ONE_SEED) and a deterministic time limit, converted from solver time to
+timestamps. The layer one instances are constructed such that a makespan equal to the instance end is optimal, so a
+solution with this makespan is optimal even if CP-SAT cannot prove it within the limit (two-week instance).
+Layer two works on timestamps, starting at START_TIMESTAMP (Monday 2025-09-29 06:00 UTC).
 
 For each scenario (seed) the following layer two inputs are generated to match the layer one output:
 
@@ -30,8 +32,9 @@ bipartite matching of required slots to available, medically cleared workers).
 The environment checks that the produced amounts add up exactly to the order amounts, so the throughput is set to 60
 units per hour (one unit per minute) and the order amounts are derived from the scheduled durations minus setup time.
 
-Run this module to regenerate `instances.py`.
+Run this module to regenerate the instance files (all, or the ones given as arguments, e.g. `instances_sat_0600.py`).
 """
+import argparse
 import datetime
 import pathlib
 import pprint
@@ -42,8 +45,14 @@ from demonstrator.layer_one_order_to_line_solver import main
 from utils.crf_timestamp_solver_time_conversion import solver_time_to_timestamp
 
 START_TIMESTAMP = 1759125600  # Monday 2025-09-29 06:00:00 UTC
-LAYER_ONE_INSTANCE_NAME = "INSTANCE_TUE_2200_V1"
+# (output file, layer one instance, description of the instance end)
+LAYER_TWO_INSTANCE_SETS = [
+    ("instances.py", "INSTANCE_TUE_2200_V1", "Tuesday 22:00"),
+    ("instances_sat_0600.py", "INSTANCE_SAT_0600_V1", "Saturday 06:00"),
+    ("instances_next_sat_0600.py", "INSTANCE_NEXT_SAT_0600_V1", "Saturday 06:00 of the following week"),
+]
 LAYER_ONE_SEED = 0  # CP-SAT random seed for solving the layer one instance
+LAYER_ONE_DETERMINISTIC_TIME_LIMIT = 600  # reproducible limit for instances whose optimality cannot be proven quickly
 SCENARIO_SEEDS = [1, 2, 3, 4, 5]
 
 SHIFT = 480
@@ -89,11 +98,16 @@ def line_name(line_id: int) -> str:
 def solve_layer_one(instance_name: str) -> list[dict]:
     """Solve the layer one instance with the makespan objective. Returns the solution in solver time."""
     solver_info = {}
-    # seeded, deterministic search: regenerating yields the same layer one solution
+    # seeded, deterministic search with a deterministic time limit: regenerating yields the same layer one solution
     solution = main(order_list=INSTANCES[instance_name], makespan_weight=1, tardiness_weight=0, verbose=0,
-                    solver_info=solver_info, random_seed=LAYER_ONE_SEED, deterministic=True)
-    assert solver_info["status"] == "OPTIMAL", f"layer one not solved to optimality: {solver_info}"
-    assert max(elem["Finish"] for elem in solution) == END_TIMES[instance_name]
+                    solver_info=solver_info, random_seed=LAYER_ONE_SEED, deterministic=True,
+                    deterministic_time_limit=LAYER_ONE_DETERMINISTIC_TIME_LIMIT)
+    assert solver_info["is_feasible"], f"no layer one solution found: {solver_info}"
+    # makespan == instance end is optimal by construction (also if CP-SAT could not prove it)
+    assert max(elem["Finish"] for elem in solution) == END_TIMES[instance_name], \
+        f"layer one solution is not makespan-optimal: {solver_info}"
+    print(f"layer one {instance_name}: status {solver_info['status']}, makespan {END_TIMES[instance_name]}, "
+          f"{solver_info['wall_time']:.1f} s")
     return sorted(solution, key=lambda elem: (elem["Resource"], elem["Start"]))
 
 
@@ -261,9 +275,9 @@ def generate_scenario(instance: list, solution: list[dict], seed: int) -> dict:
     }
 
 
-def main_generate() -> None:
-    instance = INSTANCES[LAYER_ONE_INSTANCE_NAME]
-    solution = solve_layer_one(LAYER_ONE_INSTANCE_NAME)
+def main_generate(output_file: str, layer_one_instance_name: str, end_description: str) -> None:
+    instance = INSTANCES[layer_one_instance_name]
+    solution = solve_layer_one(layer_one_instance_name)
 
     layer_one_output = layer_one_output_from_solution(solution)
     order_data = order_data_from_solution(instance, solution)
@@ -275,15 +289,16 @@ def main_generate() -> None:
 
     blocks = [
         '"""\n'
-        'Worker-Line allocation (layer two) scenarios for the layer one instance INSTANCE_TUE_2200_V1.\n\n'
-        'LAYER_ONE_OUTPUT is the makespan-optimal layer one solution (makespan 2400 = Tuesday 22:00) in timestamps\n'
+        f'Worker-Line allocation (layer two) scenarios for the layer one instance {layer_one_instance_name}.\n\n'
+        f'LAYER_ONE_OUTPUT is the makespan-optimal layer one solution '
+        f'(makespan {END_TIMES[layer_one_instance_name]} = {end_description}) in timestamps\n'
         '(UTC, starting at START_TIMESTAMP = Monday 2025-09-29 06:00). It is the same for all scenarios.\n'
         'SCENARIOS contains the layer two inputs (geometry line mapping, worker availabilities, human factors)\n'
         'that differ per scenario (seed).\n\n'
         'Generated by computational_experiments/layer_two/instance_generator.py -- do not edit by hand.\n'
         '"""',
         f'START_TIMESTAMP = {START_TIMESTAMP}  # Monday 2025-09-29 06:00:00 UTC',
-        f'LAYER_ONE_INSTANCE_NAME = "{LAYER_ONE_INSTANCE_NAME}"',
+        f'LAYER_ONE_INSTANCE_NAME = "{layer_one_instance_name}"',
         f'# layer one solution in solver time (Task = geometry index, Resource = line index)\n'
         f'LAYER_ONE_SOLUTION_SOLVER_TIME = {fmt(solution)}',
         f'LAYER_ONE_OUTPUT = {fmt(layer_one_output)}',
@@ -295,10 +310,16 @@ def main_generate() -> None:
         blocks.append(f'# seed {scenario["seed"]}, {n_workers} workers\n{name} = {fmt(scenario)}')
     blocks.append("SCENARIOS = {\n" + "".join(f'    "{name}": {name},\n' for name in scenarios) + "}")
 
-    out = pathlib.Path(__file__).parent / "instances.py"
+    out = pathlib.Path(__file__).parent / output_file
     out.write_text("\n\n\n".join(blocks) + "\n")
     print(f"wrote {len(scenarios)} scenarios to {out}")
 
 
 if __name__ == "__main__":
-    main_generate()
+    parser = argparse.ArgumentParser(description="Generate the layer two instance files.")
+    parser.add_argument("files", nargs="*", choices=[[]] + [f for f, _, _ in LAYER_TWO_INSTANCE_SETS],
+                        help="instance files to generate (default: all)")
+    selected = parser.parse_args().files
+    for output_file, layer_one_instance_name, end_description in LAYER_TWO_INSTANCE_SETS:
+        if not selected or output_file in selected:
+            main_generate(output_file, layer_one_instance_name, end_description)

@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Optimizing Fairness in Production Planning: A Human-Centric Approach to Machine and Workforce Allocation"
+type: software
+license: MIT
+repository-code: "https://github.com/Alexander-Nasuta/Optimizing-Fairness-in-Production-Planning"
+authors:
+  - family-names: Nasuta
+    given-names: Alexander
+  - family-names: Cisi
+    given-names: Alessandro
+  - family-names: Olbrych
+    given-names: Sylwia
+  - family-names: Vieira
+    given-names: Gustavo
+  - family-names: Fernandes
+    given-names: Rui
+  - family-names: Paletta
+    given-names: Lucas
+  - family-names: Mayr
+    given-names: Marlene
+  - family-names: Chevuri
+    given-names: Rishyank
+  - family-names: Woitsch
+    given-names: Robert
+  - family-names: Zhou
+    given-names: Hans Aoyang
+  - family-names: Abdelrazeq
+    given-names: Anas
+  - family-names: Schmitt
+    given-names: Robert H.
+preferred-citation:
+  type: article
+  title: "Optimizing Fairness in Production Planning: A Human-Centric Approach to Machine and Workforce Allocation"
+  doi: "10.48550/ARXIV.2510.01094"
+  url: "https://arxiv.org/abs/2510.01094"
+  publisher:
+    name: arXiv
+  year: 2025
+  keywords:
+    - "Artificial Intelligence (cs.AI)"
+    - "FOS: Computer and information sciences"
+  authors:
+    - family-names: Nasuta
+      given-names: Alexander
+    - family-names: Cisi
+      given-names: Alessandro
+    - family-names: Olbrych
+      given-names: Sylwia
+    - family-names: Vieira
+      given-names: Gustavo
+    - family-names: Fernandes
+      given-names: Rui
+    - family-names: Paletta
+      given-names: Lucas
+    - family-names: Mayr
+      given-names: Marlene
+    - family-names: Chevuri
+      given-names: Rishyank
+    - family-names: Woitsch
+      given-names: Robert
+    - family-names: Zhou
+      given-names: Hans Aoyang
+    - family-names: Abdelrazeq
+      given-names: Anas
+    - family-names: Schmitt
+      given-names: Robert H.
